@@ -1,0 +1,51 @@
+{
+  "name": "md-converter",
+  "version": "1.0.0",
+  "description": "MD转换器：一个完全离线的 Markdown 转 PDF / Word macOS 桌面小工具",
+  "author": "Shark Lee",
+  "license": "MIT",
+  "keywords": ["markdown", "pdf", "docx", "word", "electron", "desktop-app", "离线"],
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac --dir",
+    "build:mac": "electron-builder --mac --dir",
+    "build:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "38.8.6",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "html-to-docx": "^2.0.0"
+  },
+  "build": {
+    "appId": "com.mdconverter.app",
+    "productName": "MD转换器",
+    "mac": {
+      "target": ["dir"],
+      "icon": false,
+      "identity": null
+    },
+    "win": {
+      "target": ["portable"],
+      "icon": false,
+      "artifactName": "MD转换器 Portable.exe"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "doc-style.css",
+      "vendor/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "asar": true
+  }
+}

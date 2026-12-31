@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>MD 转换器</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="vendor/github.min.css">
+</head>
+<body>
+<div class="app">
+  <header class="toolbar">
+    <div class="brand">
+      <div class="logo">MD</div>
+      <span>Markdown 转换器</span>
+      <small>PDF · Word</small>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="btnOpen" title="打开 .md 文件 (⌘O)"><span class="ico">📂</span>打开 MD</button>
+    <button class="btn" id="btnPaste" title="粘贴剪贴板内容 (⌘⇧V)"><span class="ico">📋</span>粘贴</button>
+    <button class="btn" id="btnClear" title="清空编辑区 (⌘⇧K)"><span class="ico">🧹</span>清除</button>
+    <button class="btn btn-pdf" id="btnPdf" title="导出 PDF (⌘⇧P)"><span class="ico">📕</span>导出 PDF</button>
+    <button class="btn btn-word" id="btnWord" title="导出 Word (⌘⇧W)"><span class="ico">📘</span>导出 Word</button>
+  </header>
+
+  <div class="main">
+    <section class="pane">
+      <div class="pane-head"><span class="dot"></span>MARKDOWN<span class="fname" id="fname">未命名.md</span></div>
+      <div class="editor-wrap">
+        <textarea id="editor" spellcheck="false" placeholder="在这里输入 Markdown，或把 .md 文件拖进来…"># 示例文档
+
+这是一个 **Markdown 转 PDF / Word** 的桌面小工具。左侧编辑，右侧实时预览。
+
+## 功能特点
+
+- 实时预览，所见即所得
+- 一键导出 **PDF**（矢量清晰、文字可选）
+- 一键导出 **Word**（.docx 格式）
+- 支持图片、表格、代码高亮
+- 完全离线，无需联网
+
+## 表格示例
+
+| 功能 | 格式 | 质量 |
+| :--- | :---: | ---: |
+| 文档导出 | PDF | 高 |
+| 文档导出 | DOCX | 高 |
+
+## 代码示例
+
+```js
+function hello(name) {
+  console.log(`Hello, ${name}!`);
+}
+hello("World");
+```
+
+## 引用
+
+> 简洁即是美德。
+
+试试把左侧内容改成你自己的文档，然后点右上角导出吧。</textarea>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-head"><span class="dot" style="background:#2f6feb"></span>实时预览</div>
+      <div class="preview-wrap">
+        <article id="preview" class="doc"></article>
+      </div>
+    </section>
+  </div>
+
+  <footer class="statusbar">
+    <span id="statChars">0 字符</span>
+    <span id="statLines">0 行</span>
+    <span class="spacer"></span>
+    <span id="statMsg" class="ok">就绪</span>
+  </footer>
+</div>
+
+<div class="drop-overlay" id="dropOverlay"><div class="box">📥 松开即可打开 Markdown 文件</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/highlight.min.js"></script>
+<script src="vendor/html-docx.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

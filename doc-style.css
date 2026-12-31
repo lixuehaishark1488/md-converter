@@ -1,0 +1,125 @@
+/* ===== PDF 打印排版样式 ===== */
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Songti SC", "STSong", Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.75;
+  color: #1f2328;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc { max-width: 100%; }
+
+/* 标题层级 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.4em 0 0.7em;
+  color: #111418;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h1 { font-size: 24pt; border-bottom: 2px solid #2c3e50; padding-bottom: 0.3em; margin-top: 0; }
+h2 { font-size: 18pt; border-bottom: 1px solid #d0d7de; padding-bottom: 0.25em; }
+h3 { font-size: 15pt; }
+h4 { font-size: 13pt; }
+h5 { font-size: 11.5pt; }
+h6 { font-size: 11pt; color: #57606a; }
+
+p { margin: 0.6em 0; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* 链接 */
+a { color: #0969da; text-decoration: none; word-break: break-all; }
+
+/* 列表 */
+ul, ol { margin: 0.6em 0; padding-left: 1.8em; }
+li { margin: 0.25em 0; }
+li > ul, li > ol { margin: 0.25em 0; }
+
+/* 引用 */
+blockquote {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-left: 4px solid #96d0ff;
+  background: #f6f8fa;
+  color: #444c56;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0.3em 0; }
+
+/* 代码 */
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.88em;
+  background: rgba(175, 184, 193, 0.2);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  margin: 1em 0;
+  page-break-inside: avoid;
+}
+pre code { background: transparent; padding: 0; font-size: 1em; }
+
+/* 表格 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  font-size: 10pt;
+  page-break-inside: auto;
+}
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td {
+  border: 1px solid #d0d7de;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f6f8fa; font-weight: 700; }
+tr:nth-child(even) td { background: #fbfcfd; }
+
+/* 图片 */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+  page-break-inside: avoid;
+}
+
+/* 分割线 */
+hr {
+  border: none;
+  border-top: 1px solid #d0d7de;
+  margin: 1.6em 0;
+}
+
+/* 段落内下划线强调等 */
+del { color: #6e7781; }
+
+/* 任务列表 */
+input[type="checkbox"] { margin-right: 0.4em; }
