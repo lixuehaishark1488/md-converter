@@ -1,6 +1,6 @@
 # MD转换器（md-converter）
 
-一个**完全离线**的 Markdown 转 PDF / Word macOS 桌面小工具。左侧编辑，右侧实时预览，一键导出。
+一个**完全离线**的 Markdown 转 PDF / Word 跨平台桌面小工具，支持 macOS 与 Windows。左侧编辑，右侧实时预览，一键导出。
 
 ## 功能
 
@@ -95,7 +95,7 @@ npm run build
 - macOS：`npm run build:mac`，产物位于 `dist/mac-arm64/MD转换器.app`
 - Windows：`npm run build:win`，产物为 `dist/MD转换器 Portable.exe`（免安装）
 
-仓库已配置 GitHub Actions，推送后会自动在 macOS 和 Windows 上构建，并在 Actions 的 Artifacts 中提供下载。
+可在 macOS 或 Windows 上按上述命令本地构建。自动构建配置需要额外的 GitHub `workflow` 授权，当前未启用。
 
 ## 致谢
 
